@@ -1,0 +1,14 @@
+========================================
+       RELATÓRIO DE SAÍDA DO CRM
+========================================
+
+Usuário Logado: thalesteracin
+Data e Hora da Saída: 31/03/2026 às 16:07:12
+
+--- RESUMO DO SISTEMA ---
+Total de Clientes Cadastrados: 4
+Total de Vendas Fechadas: 2
+
+Status do Backup: SUCESSO. Cópia do banco de dados salva.
+========================================
+Gerado automaticamente por IAs de Thales Teracin

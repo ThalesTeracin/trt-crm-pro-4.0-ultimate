@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil - {{ customer.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4"><div class="container"><a class="navbar-brand" href="/"><i class="bi bi-briefcase-fill me-2"></i>CRM PRO</a></div></nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-person-bounding-box text-secondary"></i> {{ customer.name }}</h2>
+        <div>
+            <a href="/edit/{{ customer.id }}" class="btn btn-warning"><i class="bi bi-pencil-square"></i> Editar Dados</a>
+            <a href="/" class="btn btn-secondary">Voltar</a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}{% endif %}{% endwith %}
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold"><i class="bi bi-card-text"></i> Detalhes do Contato</div>
+                <div class="card-body">
+                    <p><strong>Empresa:</strong> {{ customer.company or 'N/A' }}</p>
+                    <p><strong>E-mail:</strong> <a href="mailto:{{ customer.email }}">{{ customer.email }}</a></p>
+                    <p><strong>Telefone:</strong> {{ customer.phone or 'N/A' }}</p>
+                    <hr>
+                    <p class="mb-0"><strong>Status atual:</strong> 
+                        <span class="badge {% if customer.status == 'Fechado' %}bg-success{% elif customer.status == 'Em Negociação' %}bg-info text-dark{% else %}bg-warning text-dark{% endif %}">{{ customer.status }}</span>
+                    </p>
+                </div>
+                <div class="card-footer bg-white text-center">
+                    <a href="/delete/{{ customer.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('ATENÇÃO: Isso excluirá o cliente e todo o seu histórico. Continuar?');"><i class="bi bi-trash"></i> Excluir Cliente</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold"><i class="bi bi-chat-left-dots"></i> Registrar Interação (Ligação, Reunião, E-mail)</div>
+                <div class="card-body">
+                    <form action="/customer/{{ customer.id }}" method="POST">
+                        <div class="input-group">
+                            <input type="text" name="text" class="form-control" placeholder="Ex: Cliente ligou pedindo orçamento..." required>
+                            <button class="btn btn-primary" type="submit">Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <h5 class="mb-3 text-secondary">Histórico de Atendimentos</h5>
+            {% for interaction in interactions %}
+            <div class="card mb-2 border-start border-4 border-primary">
+                <div class="card-body py-2">
+                    <p class="mb-1">{{ interaction.text }}</p>
+                    <small class="text-muted"><i class="bi bi-clock"></i> {{ interaction.date.strftime('%d/%m/%Y às %H:%M') }}</small>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-light border text-center text-muted">
+                Nenhuma interação registrada para este cliente ainda.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir C:\\\\meu_crm:*)",
+      "Bash(pyinstaller:*)",
+      "Bash(python:*)"
+    ]
+  }
+}
